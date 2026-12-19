@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://greenbeach.com.br/sitemap.xml
