@@ -1,0 +1,33 @@
+CARDAPIO DO BISTRO DA PRAIA
+===========================
+
+Endereco:  https://greenbeach.com.br/cardapio/
+
+COMO TROCAR O CARDAPIO
+----------------------
+1. Salve o PDF com o nome exato:  cardapio.pdf
+2. Coloque nesta pasta (site/public/cardapio/), por cima do que estiver la.
+3. Publique:  bash scripts/publicar.sh
+Pronto. Nao precisa mexer em mais nada, nem no HTML.
+
+O QUE A PAGINA FAZ SOZINHA
+--------------------------
+- Se o cardapio.pdf existe, mostra o botao "Ver o cardapio" e, em tela
+  grande, o PDF embutido na propria pagina.
+- Se o arquivo nao existe ainda, mostra "Cardapio em atualizacao" com um
+  botao de WhatsApp, em vez de um link quebrado.
+- Troca o endereco do arquivo a cada atualizacao (usa a data do arquivo),
+  entao o cliente nunca ve a versao velha em cache.
+
+POR QUE ELA E OCULTA
+--------------------
+- Nao e linkada em nenhum lugar do site.
+- Nao esta no sitemap.xml.
+- Tem noindex na propria pagina e Disallow no robots.txt.
+So chega quem tem o link ou escaneia o QR.
+
+CUIDADOS COM O PDF
+------------------
+- De preferencia na vertical, que e como o cliente segura o celular.
+- Abaixo de 5 MB. O cliente abre na praia, no 4G.
+- Se o arquivo final ficar pesado, da para compactar sem perder leitura.

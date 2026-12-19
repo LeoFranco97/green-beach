@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Pagina OCULTA. Nao e linkada em nenhum lugar do site e nao entra no
+     sitemap. O acesso e por link direto ou QR code na mesa do bistro. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#242d21">
+
+<title>Cardápio | Green Beach Bistrô</title>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600&display=swap">
+
+<style>
+  /* Tokens do Manual do Grupo Green, os mesmos de site/src/styles/tokens.css.
+     Ficam inline de proposito: esta pagina vive fora do bundle do Vite, para
+     nao depender da SPA nem quebrar quando o bundle mudar de hash. */
+  :root{
+    --verde-fundo:  #242d21;
+    --verde-funda:  #141a12;
+    --verde-oliva:  #3a452b;
+    --areia-clara:  #fbf8f4;
+    --areia:        #f4ebde;
+    --nude:         #d3b9a4;
+    --dourado:      #e5b64e;
+    --dourado-forte:#d3a238;
+    --texto-claro:  #f4efe6;
+    --texto-suave:  #b9bfac;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    min-height:100svh;
+    background: var(--verde-fundo);
+    color: var(--texto-claro);
+    font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .faixa{
+    padding: 28px 22px 22px;
+    text-align:center;
+    border-bottom:1px solid rgb(244 239 230 / 0.14);
+  }
+  /* A logo do bistro e um selo redondo de fundo creme, recortado em circulo
+     com transparencia para assentar no verde sem virar um quadrado claro. */
+  h1{ margin:0; }
+  .marca{
+    display:block; margin:0 auto;
+    width:clamp(116px,34vw,150px); height:auto; aspect-ratio:1;
+  }
+  .sub{ margin:14px 0 0; font-size:15px; color: var(--texto-suave); }
+
+  main{ flex:1; display:flex; flex-direction:column; }
+
+  /* ---- estado: PDF no ar ---- */
+  .acao{ padding:22px; display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .botao{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; max-width:420px; min-height:56px;
+    padding:14px 24px;
+    background: var(--dourado); color:#242d21;
+    font-size:17px; font-weight:600; text-decoration:none;
+    border:0; border-radius:3px;
+  }
+  .botao:hover{ background: var(--dourado-forte); }
+  .botao:focus-visible{ outline:3px solid var(--areia-clara); outline-offset:3px; }
+  .dica{ margin:0; font-size:13.5px; color: var(--texto-suave); text-align:center; }
+
+  /* No celular nao ha PDF embutido, entao a acao centraliza no espaco livre
+     em vez de ficar colada no cabecalho com um vazio embaixo. */
+  @media (max-width: 859px){
+    #temPdf{ flex:1; display:flex; flex-direction:column; }
+    .acao{ margin-block:auto; }
+  }
+
+  /* O PDF embutido so aparece em tela grande. Em celular o navegador costuma
+     recusar o embed, por isso ali vale so o botao, que funciona sempre. */
+  .leitor{ display:none; }
+  @media (min-width: 860px){
+    .leitor{
+      display:block; flex:1; min-height:70vh;
+      margin:0 22px 22px; border:1px solid rgb(244 239 230 / 0.14); border-radius:3px;
+      background: var(--areia-clara);
+    }
+    .leitor iframe{ display:block; width:100%; height:100%; min-height:70vh; border:0; }
+  }
+
+  /* ---- estado: ainda sem PDF ---- */
+  .aviso{
+    margin:auto; padding:40px 26px; max-width:460px; text-align:center;
+  }
+  .aviso h2{
+    font-family:"Playfair Display",Georgia,serif; font-weight:400;
+    font-size:22px; margin:0 0 10px; color: var(--areia-clara);
+  }
+  .aviso p{ margin:0 0 18px; color: var(--texto-suave); font-size:15px; }
+  .zap{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:48px; padding:12px 22px;
+    border:1px solid var(--dourado); border-radius:3px;
+    color: var(--dourado); text-decoration:none; font-weight:600; font-size:15px;
+  }
+  .zap:hover{ background: rgb(229 182 78 / 0.12); }
+
+  .carregando{ margin:auto; padding:40px; color: var(--texto-suave); font-size:15px; }
+
+  footer{
+    padding:18px 22px 26px;
+    border-top:1px solid rgb(244 239 230 / 0.14);
+    text-align:center; font-size:13px; color: var(--texto-suave);
+  }
+  footer a{ color: var(--nude); }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+
+  <div class="faixa">
+    <h1><img class="marca" src="bistro-green-beach.webp" alt="Bistrô Green Beach" width="150" height="150"></h1>
+    <p class="sub">Nosso cardápio, sempre a versão mais recente.</p>
+  </div>
+
+  <main>
+    <p class="carregando" id="carregando">Abrindo o cardápio...</p>
+
+    <!-- com PDF -->
+    <div id="temPdf" hidden>
+      <div class="acao">
+        <a class="botao" id="abrir" href="cardapio.pdf" target="_blank" rel="noopener">Ver o cardápio</a>
+        <p class="dica">Abre em nova aba. Dá para salvar no celular.</p>
+      </div>
+      <div class="leitor"><iframe id="quadro" title="Cardápio do Green Beach Bistrô"></iframe></div>
+    </div>
+
+    <!-- sem PDF ainda -->
+    <div class="aviso" id="semPdf" hidden>
+      <h2>Cardápio em atualização</h2>
+      <p>Estamos subindo a versão nova agora. Enquanto isso, é só chamar a gente que mandamos na hora.</p>
+      <a class="zap" href="https://wa.me/5547997948332?text=Oi!%20Quero%20ver%20o%20card%C3%A1pio%20do%20Bistr%C3%B4%20da%20Praia." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+    </div>
+  </main>
+
+  <footer>
+    Pousada &amp; Hotel Green Beach · Itapema, SC ·
+    <a href="https://www.instagram.com/pousadagreenbeach/" target="_blank" rel="noopener">@pousadagreenbeach</a>
+  </footer>
+
+<script>
+  // Procura o PDF antes de mostrar qualquer coisa. Assim a pagina nunca
+  // oferece um link quebrado para o cliente que escaneou o QR na mesa.
+  (function () {
+    var ARQUIVO = 'cardapio.pdf';
+    var carregando = document.getElementById('carregando');
+    var tem = document.getElementById('temPdf');
+    var sem = document.getElementById('semPdf');
+
+    function mostrar(achou, versao) {
+      carregando.hidden = true;
+      if (!achou) { sem.hidden = false; return; }
+      // A versao vem do Last-Modified. Sem isso o navegador e o CDN do Pages
+      // continuariam servindo o PDF antigo depois da troca do arquivo.
+      var url = ARQUIVO + (versao ? '?v=' + versao : '');
+      document.getElementById('abrir').href = url;
+      var quadro = document.getElementById('quadro');
+      if (window.matchMedia('(min-width: 860px)').matches) {
+        quadro.src = url + '#view=FitH';
+      }
+      tem.hidden = false;
+    }
+
+    try {
+      fetch(ARQUIVO, { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) { mostrar(false); return; }
+          var lm = r.headers.get('last-modified');
+          var v = lm ? String(Date.parse(lm) || '').slice(0, 10) : '';
+          mostrar(true, v);
+        })
+        .catch(function () { mostrar(true, ''); });
+    } catch (e) {
+      mostrar(true, '');
+    }
+  })();
+</script>
+</body>
+</html>

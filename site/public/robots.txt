@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Pagina do cardapio do bistro: acesso por link direto e QR na mesa.
+# Fica fora da busca de proposito, e tambem fora do sitemap.
+Disallow: /cardapio/
+
 Sitemap: https://greenbeach.com.br/sitemap.xml
